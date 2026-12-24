@@ -127,20 +127,20 @@
   --primitives-font-weight-bold: 700;
   --primitives-font-weight-extrabold: 800;
   --primitives-font-weight-black: 900;
-  --primitives-font-tracking-tighter: -0.07999999821186066;
-  --primitives-font-tracking-tight: -0.03999999910593033;
-  --primitives-font-tracking-normal: 0;
-  --primitives-font-tracking-wide: 0.4000000059604645;
-  --primitives-font-tracking-wider: 0.800000011920929;
-  --primitives-font-tracking-widest: 1.600000023841858;
-  --primitives-font-leading-3: 12;
-  --primitives-font-leading-4: 16;
-  --primitives-font-leading-5: 20;
-  --primitives-font-leading-6: 24;
-  --primitives-font-leading-7: 28;
-  --primitives-font-leading-8: 32;
-  --primitives-font-leading-9: 36;
-  --primitives-font-leading-10: 40;
+  --primitives-font-tracking-tighter: -0.07999999821186066px;
+  --primitives-font-tracking-tight: -0.03999999910593033px;
+  --primitives-font-tracking-normal: 0px;
+  --primitives-font-tracking-wide: 0.4000000059604645px;
+  --primitives-font-tracking-wider: 0.800000011920929px;
+  --primitives-font-tracking-widest: 1.600000023841858px;
+  --primitives-font-leading-3: 12px;
+  --primitives-font-leading-4: 16px;
+  --primitives-font-leading-5: 20px;
+  --primitives-font-leading-6: 24px;
+  --primitives-font-leading-7: 28px;
+  --primitives-font-leading-8: 32px;
+  --primitives-font-leading-9: 36px;
+  --primitives-font-leading-10: 40px;
   --primitives-color-black: #000000;
   --primitives-color-white: #FFFFFF;
   --primitives-color-slate-50: #F8FAFC;
@@ -658,10 +658,10 @@
   --semantics-surface-border-input-muted: var(--neutral-neutral-100);
   --semantics-surface-focus-ring-neutral: var(--neutral-neutral-alpha-default);
   --semantics-surface-focus-ring-brand: var(--theme-theme-alpha-strong);
-  --semantics-surface-overlay-bold: rgba(NaN, NaN, NaN, undefined);
-  --semantics-surface-overlay-subtle: rgba(NaN, NaN, NaN, undefined);
-  --semantics-surface-overlay-muted: rgba(NaN, NaN, NaN, undefined);
-  --semantics-surface-overlay-faint: rgba(NaN, NaN, NaN, undefined);
+  --semantics-surface-overlay-bold: color-mix(in srgb, var(--neutral-neutral-600) 80%, transparent);
+  --semantics-surface-overlay-subtle: color-mix(in srgb, var(--neutral-neutral-600) 60%, transparent);
+  --semantics-surface-overlay-muted: color-mix(in srgb, var(--neutral-neutral-600) 40%, transparent);
+  --semantics-surface-overlay-faint: color-mix(in srgb, var(--neutral-neutral-600) 20%, transparent);
   --semantics-state-background-info-bold: var(--primitives-color-blue-800);
   --semantics-state-background-info-bold-hover: var(--primitives-color-blue-900);
   --semantics-state-background-info-subtle: var(--primitives-color-blue-500);
@@ -997,10 +997,10 @@
   --semantics-surface-border-input-muted: var(--neutral-neutral-100);
   --semantics-surface-focus-ring-neutral: var(--neutral-neutral-alpha-default);
   --semantics-surface-focus-ring-brand: var(--theme-theme-alpha-strong);
-  --semantics-surface-overlay-bold: rgba(NaN, NaN, NaN, undefined);
-  --semantics-surface-overlay-subtle: rgba(NaN, NaN, NaN, undefined);
-  --semantics-surface-overlay-muted: rgba(NaN, NaN, NaN, undefined);
-  --semantics-surface-overlay-faint: rgba(NaN, NaN, NaN, undefined);
+  --semantics-surface-overlay-bold: color-mix(in srgb, var(--neutral-neutral-600) 80%, transparent);
+  --semantics-surface-overlay-subtle: color-mix(in srgb, var(--neutral-neutral-600) 60%, transparent);
+  --semantics-surface-overlay-muted: color-mix(in srgb, var(--neutral-neutral-600) 40%, transparent);
+  --semantics-surface-overlay-faint: color-mix(in srgb, var(--neutral-neutral-600) 20%, transparent);
   --semantics-state-background-info-bold: var(--primitives-color-blue-800);
   --semantics-state-background-info-bold-hover: var(--primitives-color-blue-900);
   --semantics-state-background-info-subtle: var(--primitives-color-blue-500);
@@ -1273,10 +1273,10 @@
   --semantics-surface-border-input-muted: var(--neutral-neutral-700);
   --semantics-surface-focus-ring-neutral: var(--neutral-neutral-alpha-stronger);
   --semantics-surface-focus-ring-brand: var(--theme-theme-alpha-stronger);
-  --semantics-surface-overlay-bold: rgba(NaN, NaN, NaN, undefined);
-  --semantics-surface-overlay-subtle: rgba(NaN, NaN, NaN, undefined);
-  --semantics-surface-overlay-muted: rgba(NaN, NaN, NaN, undefined);
-  --semantics-surface-overlay-faint: rgba(NaN, NaN, NaN, undefined);
+  --semantics-surface-overlay-bold: color-mix(in srgb, var(--neutral-neutral-600) 80%, transparent);
+  --semantics-surface-overlay-subtle: color-mix(in srgb, var(--neutral-neutral-600) 60%, transparent);
+  --semantics-surface-overlay-muted: color-mix(in srgb, var(--neutral-neutral-600) 40%, transparent);
+  --semantics-surface-overlay-faint: color-mix(in srgb, var(--neutral-neutral-600) 20%, transparent);
   --semantics-state-background-info-bold: var(--primitives-color-blue-200);
   --semantics-state-background-info-bold-hover: var(--primitives-color-blue-100);
   --semantics-state-background-info-subtle: var(--primitives-color-blue-500);
@@ -1687,4 +1687,40 @@
   --theme-theme-alpha-strong: var(--primitives-color-tushe-alpha-strong);
   --theme-theme-alpha-default: var(--primitives-color-tushe-alpha-default);
   --theme-theme-alpha-subtle: var(--primitives-color-tushe-alpha-subtle);
+}
+
+[data-accent="Indigo"] {
+  --theme-theme-50: var(--primitives-color-indigo-50);
+  --theme-theme-100: var(--primitives-color-indigo-100);
+  --theme-theme-200: var(--primitives-color-indigo-200);
+  --theme-theme-300: var(--primitives-color-indigo-300);
+  --theme-theme-400: var(--primitives-color-indigo-400);
+  --theme-theme-500: var(--primitives-color-indigo-500);
+  --theme-theme-600: var(--primitives-color-indigo-600);
+  --theme-theme-700: var(--primitives-color-indigo-700);
+  --theme-theme-800: var(--primitives-color-indigo-800);
+  --theme-theme-900: var(--primitives-color-indigo-900);
+  --theme-theme-950: var(--primitives-color-indigo-950);
+  --theme-theme-alpha-stronger: color-mix(in srgb, var(--primitives-color-indigo-500) 64%, transparent);
+  --theme-theme-alpha-strong: color-mix(in srgb, var(--primitives-color-indigo-500) 32%, transparent);
+  --theme-theme-alpha-default: color-mix(in srgb, var(--primitives-color-indigo-500) 16%, transparent);
+  --theme-theme-alpha-subtle: color-mix(in srgb, var(--primitives-color-indigo-500) 8%, transparent);
+}
+
+[data-accent="Sky"] {
+  --theme-theme-50: var(--primitives-color-sky-50);
+  --theme-theme-100: var(--primitives-color-sky-100);
+  --theme-theme-200: var(--primitives-color-sky-200);
+  --theme-theme-300: var(--primitives-color-sky-300);
+  --theme-theme-400: var(--primitives-color-sky-400);
+  --theme-theme-500: var(--primitives-color-sky-500);
+  --theme-theme-600: var(--primitives-color-sky-600);
+  --theme-theme-700: var(--primitives-color-sky-700);
+  --theme-theme-800: var(--primitives-color-sky-800);
+  --theme-theme-900: var(--primitives-color-sky-900);
+  --theme-theme-950: var(--primitives-color-sky-950);
+  --theme-theme-alpha-stronger: color-mix(in srgb, var(--primitives-color-sky-500) 64%, transparent);
+  --theme-theme-alpha-strong: color-mix(in srgb, var(--primitives-color-sky-500) 32%, transparent);
+  --theme-theme-alpha-default: color-mix(in srgb, var(--primitives-color-sky-500) 16%, transparent);
+  --theme-theme-alpha-subtle: color-mix(in srgb, var(--primitives-color-sky-500) 8%, transparent);
 }

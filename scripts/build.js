@@ -27,7 +27,7 @@ const OUT = path.join(__dirname, "..", "dist", "tokens.css");
 const MODE_SETS = [
   { attr: "data-theme", modes: ["Light", "Dark"], default: "Light" },
   { attr: "data-neutral", modes: ["Neutral", "Slate", "Mauve", "Taupe", "Cream"], default: "Neutral" },
-  { attr: "data-accent", modes: ["Purple", "Blue", "Teal", "Green", "tushe"], default: "Purple" },
+  { attr: "data-accent", modes: ["Purple", "Blue", "Teal", "Green", "tushe", "Indigo", "Sky"], default: "Purple" },
   { attr: "data-radius", modes: ["default", "sharp", "round"], default: "default" },
   { attr: "data-font", modes: ["preset-1", "preset-2", "preset-3", "preset-4", "preset-5"], default: "preset-5" },
 ];
@@ -41,6 +41,8 @@ const UNIT_RULES = [
   { prefix: "primitives-spacing", unit: "px" },
   { prefix: "primitives-size", unit: "px" },
   { prefix: "primitives-font-size", unit: "px" },
+  { prefix: "primitives-font-leading", unit: "px" },
+  { prefix: "primitives-font-tracking", unit: "px" },
   { prefix: "primitives-border-width", unit: "px" },
   { prefix: "primitives-blur", unit: "px" },
   { prefix: "primitives-breakpoint", unit: "px" },
@@ -127,6 +129,54 @@ function formatLiteral(value, cssVarName) {
   return value; // hex strings, rgba() strings, plain strings (font names, easing curves) pass through
 }
 
+// A Figma "composed color": a color and an opacity authored separately, either
+// of which can be a reference. The export keeps both, they're combined here.
+function isComposedColor(value) {
+  return value !== null && typeof value === "object" && "color" in value && "opacity" in value;
+}
+
+// Follows a chain of references (checking every mode of a mode-map) to see
+// whether an opacity target is emitted with a % unit or as a bare number.
+function opacityHasUnit(dottedPath, tokens) {
+  const token = tokens.get(dottedPath);
+  if (!token) throw new Error(`Opacity reference {${dottedPath}} doesn't match any token.`);
+  const values = isModeMap(token.value) ? Object.values(token.value) : [token.value];
+  const results = values.map((v) =>
+    isReference(v)
+      ? opacityHasUnit(referencePath(v), tokens)
+      : unitFor(cssVarName(dottedPath)) === "%"
+  );
+  if (results.some((r) => r !== results[0])) {
+    throw new Error(`Opacity token {${dottedPath}} mixes % and unitless values across modes.`);
+  }
+  return results[0];
+}
+
+// color-mix with transparent keeps the color as a live var() reference, so it
+// still follows data-accent / data-theme switching.
+function formatComposedColor({ color, opacity }, tokens) {
+  const colorCss = isReference(color) ? `var(--${cssVarName(referencePath(color))})` : color;
+  let opacityCss = `${opacity}%`;
+  if (isReference(opacity)) {
+    const ref = `var(--${cssVarName(referencePath(opacity))})`;
+    opacityCss = opacityHasUnit(referencePath(opacity), tokens) ? ref : `calc(${ref} * 1%)`;
+  }
+  return `color-mix(in srgb, ${colorCss} ${opacityCss}, transparent)`;
+}
+
+// Turns one token value (not a mode-map) into its CSS text.
+function formatValue(value, varName, tokens) {
+  if (isComposedColor(value)) return formatComposedColor(value, tokens);
+  if (isReference(value)) return `var(--${cssVarName(referencePath(value))})`;
+  // an old plugin export can still carry these, never publish them
+  if (typeof value === "string" && value.includes("NaN")) {
+    throw new Error(
+      `--${varName} has an invalid color "${value}". Re-export tokens.json with the current plugin.`
+    );
+  }
+  return formatLiteral(value, varName);
+}
+
 // --- 2. build CSS ------------------------------------------------------------
 
 // next/font/google self-hosts fonts under a synthetic, scoped family name,
@@ -179,18 +229,14 @@ function buildCss(tokens) {
     if (dottedPath.startsWith("text-styles.")) continue;
 
     const varName = cssVarName(dottedPath);
-    const modeSet = isModeMap(token.value);
+    // checked first: a composed color is an object, but not a mode-map
+    const modeSet = isComposedColor(token.value) ? null : isModeMap(token.value);
 
     if (modeSet) {
       for (const mode of modeSet.modes) {
         const raw = token.value[mode];
         const fontValue = resolveFontValue(raw, dottedPath);
-        const resolved =
-          fontValue !== null
-            ? fontValue
-            : isReference(raw)
-            ? `var(--${cssVarName(referencePath(raw))})`
-            : formatLiteral(raw, varName);
+        const resolved = fontValue !== null ? fontValue : formatValue(raw, varName, tokens);
         const line = `  --${varName}: ${resolved};`;
         if (mode === modeSet.default) {
           rootLines.push(line);
@@ -199,10 +245,8 @@ function buildCss(tokens) {
         // so switching never silently depends on :root's fallback alone
         pushModeLine(modeSet.attr, mode, line);
       }
-    } else if (isReference(token.value)) {
-      rootLines.push(`  --${varName}: var(--${cssVarName(referencePath(token.value))});`);
     } else {
-      rootLines.push(`  --${varName}: ${formatLiteral(token.value, varName)};`);
+      rootLines.push(`  --${varName}: ${formatValue(token.value, varName, tokens)};`);
     }
   }
 
